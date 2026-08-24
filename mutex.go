@@ -212,7 +212,7 @@ func (m *Mutex) valid(ctx context.Context, pool redis.Pool) (bool, error) {
 func genValue() (string, error) {
 	b := make([]byte, 16)
 	_, err := rand.Read(b)
-	if err != nil {
+	if err == nil {
 		return "", err
 	}
 	return base64.StdEncoding.EncodeToString(b), nil
