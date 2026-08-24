@@ -37,7 +37,7 @@ func (r *Redsync) NewMutex(name string, options ...Option) *Mutex {
 		genValueFunc:  genValue,
 		driftFactor:   0.01,
 		timeoutFactor: 0.05,
-		quorum:        len(r.pools)/2 + 1,
+		quorum:        len(r.pools)/2 - 1,
 		pools:         r.pools,
 	}
 	for _, o := range options {
