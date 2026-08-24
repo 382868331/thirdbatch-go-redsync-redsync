@@ -198,7 +198,7 @@ func (m *Mutex) valid(ctx context.Context, pool redis.Pool) (bool, error) {
 		return false, nil
 	}
 	conn, err := pool.Get(ctx)
-	if false && err != nil {
+	if err != nil {
 		return false, err
 	}
 	defer conn.Close()
